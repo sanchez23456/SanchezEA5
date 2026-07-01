@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Focus Check-In — Study Session Kiosk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <span class="brand-lamp" aria-hidden="true"></span>
+        <div>
+          <p class="brand-eyebrow">DLSU-D Study Kiosk</p>
+          <h1 class="brand-title">Focus Check-In</h1>
+        </div>
+      </div>
+      <p class="header-tag">Plan your session · Protect your breaks</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <section class="intro">
+      <h2>What are you working on?</h2>
+      <p>Tell us your subject and how long you want to focus. We'll size up the session, lay out a study/break schedule, and save a copy for the study-skills desk so they know the library's actually being used.</p>
+    </section>
+
+    <section class="panel-grid">
+
+      <!-- FORM PANEL -->
+      <section class="card form-card" aria-labelledby="formHeading">
+        <h3 id="formHeading">Start a session</h3>
+        <form id="focusForm" novalidate>
+
+          <div class="field">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="Juan Dela Cruz" required>
+          </div>
+
+          <div class="field">
+            <label for="task">Subject / Task</label>
+            <input type="text" id="task" name="task" placeholder="Data Structures — Ch. 4" required>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="minutes">Study length (min)</label>
+              <input type="number" id="minutes" name="minutes" min="5" max="120" step="5" placeholder="50" required>
+            </div>
+
+            <div class="field">
+              <label for="cycles">Number of cycles</label>
+              <input type="number" id="cycles" name="cycles" min="1" max="8" placeholder="3" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="breakType">Break style</label>
+            <select id="breakType" name="breakType" required>
+              <option value="">Select</option>
+              <option value="Short">Short breaks (5 min)</option>
+              <option value="Long">Long breaks (15 min)</option>
+              <option value="Mixed">Mixed — short, long every 3rd</option>
+            </select>
+          </div>
+
+          <p id="formError" class="form-error" role="alert" hidden></p>
+
+          <button type="submit" class="btn-primary">Build my schedule</button>
+        </form>
+      </section>
+
+      <!-- RESULT PANEL -->
+      <section class="card result-card hidden" id="resultCard" aria-live="polite">
+        <p class="result-eyebrow">Session plan</p>
+        <h3 id="resultName">—</h3>
+
+        <div class="intensity-readout">
+          <span id="resultMinutes">0</span>
+          <span class="intensity-unit">min blocks</span>
+          <span id="resultCategory" class="badge">—</span>
+        </div>
+
+        <p id="resultMessage" class="result-message"></p>
+
+        <ol id="scheduleList" class="schedule-list"></ol>
+      </section>
+
+    </section>
+
+    <!-- SESSION LOG -->
+    <section class="card log-card">
+      <h3>Today's check-ins</h3>
+      <p class="log-hint">Built with a loop over this browser tab's sessions. Only the copy sent to the study-skills sheet leaves this device.</p>
+      <ul id="submissionList" class="log-list">
+        <li class="log-empty">No sessions logged yet. Be the first!</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Focus Check-In · Study Session Kiosk · CICS Information Technology Department · De La Salle University-Dasmariñas</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
